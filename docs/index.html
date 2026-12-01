@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smart Life Planner – Preview</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%94%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light;--bg:#F1F7F6;--sf:#fff;--ink:#0B2E2A;--mu:#4A6B66;--ln:#C9DEDB;--pine:#14524A;--sun:#C98A12;--bar:#1F7A6B;--ok:#1B7F4B;--bad:#B3261E;--term:#0A2723;--ti:#CDEBE6;
+--f:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--m:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#071D1A;--sf:#0E2A26;--ink:#E8F5F3;--mu:#93BDB6;--ln:#1E4943;--pine:#7FD0C4;--sun:#F2B84B;--bar:#3FB5A3;--ok:#5FD08F;--bad:#FF8A80;--term:#041412}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#071D1A;--sf:#0E2A26;--ink:#E8F5F3;--mu:#93BDB6;--ln:#1E4943;--pine:#7FD0C4;--sun:#F2B84B;--bar:#3FB5A3;--ok:#5FD08F;--bad:#FF8A80;--term:#041412}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f)}
+.banner{display:block;width:100%;height:auto}
+main{max-width:1020px;margin:0 auto;padding:0 20px 64px}
+h2{font-size:1.7rem;letter-spacing:-.02em;margin:0 0 4px}
+.lead{color:var(--mu);margin:0 0 18px;max-width:60ch}
+.panel{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:20px}
+/* the trail: one dotted route, four stops */
+.trail{position:relative;margin-top:36px;padding-left:64px;counter-reset:stop}
+.trail::before{content:"";position:absolute;left:23px;top:8px;bottom:0;border-left:3px dotted var(--sun)}
+.stop{position:relative;margin-bottom:56px;counter-increment:stop}
+.stop::before{content:counter(stop);position:absolute;left:-64px;top:0;width:48px;height:48px;border-radius:50%;background:var(--pine);color:var(--bg);display:grid;place-items:center;font:800 1.2rem var(--f);box-shadow:0 0 0 6px var(--bg)}
+.stop:last-child::before{content:"⚑";background:var(--sun);color:#0B2E2A}
+@media(max-width:620px){.trail{padding-left:46px}.trail::before{left:15px}.stop::before{left:-46px;width:32px;height:32px;font-size:.95rem}}
+/* calculator */
+.calc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:24px}
+@media(max-width:780px){.calc{grid-template-columns:1fr}}
+label{display:flex;justify-content:space-between;font-weight:600;margin-top:12px}
+label output{font-family:var(--m);color:var(--pine)}
+input[type=range]{width:100%;accent-color:var(--bar)}
+input[type=number]{width:100%;padding:9px 11px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-family:var(--m)}
+:is(input,button):focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+/* summit gauge: budget flag vs total */
+.gauge{position:relative;height:74px;margin:6px 0 4px}
+.gauge svg{width:100%;height:100%;overflow:visible}
+.row{display:grid;grid-template-columns:120px 1fr 92px;gap:10px;align-items:center;margin:7px 0;font-size:.92rem}
+.tr{height:9px;background:var(--bg);border-radius:6px;overflow:hidden}
+.tr i{display:block;height:100%;background:var(--bar);border-radius:6px;transition:width .25s}
+.row b{font:500 .85rem var(--m);text-align:right}
+.verdict{margin-top:10px;padding:11px 14px;border-radius:10px;border:1px solid var(--ln);font-weight:600}
+.verdict.ok{color:var(--ok);border-color:var(--ok)}.verdict.bad{color:var(--bad);border-color:var(--bad)}
+.verdict small{display:block;font-weight:400;color:var(--mu)}
+.note{font-size:.84rem;color:var(--mu);margin-top:10px}
+/* alternatives */
+.alts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
+.alt{border:1px solid var(--ln);border-top:4px solid var(--sun);border-radius:10px;padding:12px 14px;background:var(--sf)}
+.alt h4{margin:0 0 2px;font-size:.98rem}.alt p{margin:0;color:var(--mu);font-size:.88rem}.alt b{font-family:var(--m);font-weight:500;color:var(--ink)}
+.alt.none{border-top-color:var(--ln)}
+/* module explorer */
+.explore{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px}
+@media(max-width:780px){.explore{grid-template-columns:1fr}}
+.pk{margin:0 0 12px}.pk h4{margin:0 0 6px;font:600 .85rem var(--m);color:var(--mu)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:.8rem var(--m);padding:5px 10px;border:1px solid var(--ln);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--pine);color:var(--bg);border-color:var(--pine)}
+#detail{position:sticky;top:12px;align-self:start}
+#detail h3{margin:0;font:500 1.05rem var(--m);color:var(--pine)}
+#detail p{margin:8px 0}
+#detail .uses{font:.82rem var(--m);color:var(--mu)}
+pre{margin:0;background:var(--term);color:var(--ti);padding:18px;border-radius:12px;overflow-x:auto;font:13px/1.55 var(--m)}
+.pdfs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}
+.pdfs .panel{font-size:.92rem}.pdfs h4{margin:0 0 6px;font:600 .9rem var(--m)}.pdfs ul{margin:0;padding-left:18px;color:var(--mu)}
+footer{text-align:center;color:var(--mu);font-size:.9rem;padding:40px 0 8px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.choose{padding:36px 0 8px}.choose h1{font-size:2.1rem;letter-spacing:-.02em;margin:0 0 6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:20px}
+.card{display:block;text-decoration:none;color:inherit;background:var(--sf);border:1px solid var(--ln);border-radius:16px;padding:24px;transition:transform .15s,border-color .15s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:var(--sun);outline:none}
+.card:focus-visible{box-shadow:0 0 0 3px var(--sun)}
+.card svg{width:72px;height:56px;margin-bottom:10px}.card h2{font-size:1.35rem}.card p{color:var(--mu);margin:6px 0 12px}
+.card ul{margin:0 0 16px;padding-left:18px;color:var(--mu);font-size:.92rem}.card .go{font-weight:800;color:var(--pine);border-bottom:2px solid var(--sun)}
+.bar{display:flex;gap:6px;flex-wrap:wrap;padding:16px 0 0}
+.bar a{padding:7px 14px;border:1px solid var(--ln);border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:.9rem;background:var(--sf)}
+.bar a[aria-current=page]{background:var(--pine);color:var(--bg);border-color:var(--pine)}.bar a:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--ln);border-radius:999px;overflow:hidden;margin-bottom:6px}
+.seg button,.btn{font:600 .92rem var(--f);padding:8px 16px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--pine);color:var(--bg)}
+.btn{border:1px solid var(--pine);border-radius:999px;background:var(--pine);color:var(--bg)}.btn:disabled{opacity:.45;cursor:not-allowed}.btn.alt{background:var(--sf);color:var(--pine)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:560px){.two{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:.92rem}
+th,td{padding:7px 6px;border-top:1px solid var(--ln);text-align:left;vertical-align:middle}
+thead th{border-top:0;color:var(--mu);font-weight:600;font-size:.82rem}tbody th{font-weight:600}td input{width:104px;padding:6px 8px}
+td.ac{font:.85rem var(--m)}.stc small{font:.8rem var(--m);color:var(--mu)}.stc .neg{color:var(--bad)}
+.tbl{overflow-x:auto}
+.x{border:0;background:none;color:var(--mu);font-size:1.2rem;cursor:pointer;padding:2px 8px}.x:hover,.x:focus-visible{color:var(--bad)}
+.add{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.add input,.add select{flex:1 1 140px;padding:9px 11px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.msg{min-height:1.3em;font-size:.88rem;margin-top:6px;color:var(--ok)}.msg.bad{color:var(--bad)}
+.led{list-style:none;margin:14px 0 0;padding:0}.led li{display:grid;grid-template-columns:70px 1fr auto 32px;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--ln);font-size:.92rem}
+.led .id{font:.76rem var(--m);color:var(--mu)}.led small{color:var(--mu);margin-left:4px}.led b{font:500 .88rem var(--m)}.led .empty{display:block;color:var(--mu)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stats div{border:1px solid var(--ln);border-radius:10px;padding:10px 12px;background:var(--sf)}.stats span{display:block;font-size:.8rem;color:var(--mu)}.stats b{font:500 1.05rem var(--m)}
+.alerts{margin:14px 0 0;padding:12px 14px 12px 32px;border:1px solid var(--ln);border-radius:10px}.alerts.bad{border-color:var(--bad);color:var(--bad)}.alerts.ok{border-color:var(--ok);color:var(--ok)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+
+/* v2: header, hero, animation, author */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:10px 20px;background:rgba(11,46,42,.94);backdrop-filter:blur(8px);color:#EAF6F5;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+.top b{font-weight:800;letter-spacing:-.01em}.top .sp{flex:1}.top a{color:#BFE6E1;text-decoration:none;font-size:.9rem}.top a:hover{color:#fff}
+.dl{background:var(--sun);color:#0B2E2A;border-color:var(--sun);box-shadow:0 4px 14px rgba(242,184,75,.35)}.dl:hover{filter:brightness(1.06)}
+@media(max-width:560px){.top .hide{display:none}}
+.sun{transform-box:fill-box;transform-origin:center;animation:pulse 4s ease-in-out infinite}.glow{transform-box:fill-box;transform-origin:center;animation:glow 4s ease-in-out infinite}
+.trl{animation:march 1.4s linear infinite}.cl{animation:drift 26s linear infinite}.cl2{animation:drift 38s linear infinite;animation-delay:-16s}
+.ttl{animation:up 1s ease-out both}.sbt{animation:up 1s .3s ease-out both}.pl{animation:up 1s .6s ease-out both}
+@keyframes pulse{50%{transform:scale(1.08)}}@keyframes glow{50%{transform:scale(1.35);opacity:.28}}@keyframes march{to{stroke-dashoffset:-22}}
+@keyframes drift{from{transform:translateX(-240px)}to{transform:translateX(1300px)}}@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.stop,.card,.facts div{animation:up .6s ease-out both}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0 4px}
+.facts div{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px 16px;border-left:4px solid var(--sun)}
+.facts b{display:block;font:800 1.7rem var(--f);color:var(--pine);line-height:1.1}.facts span{font-size:.85rem;color:var(--mu)}
+.choose h1{background:linear-gradient(90deg,var(--pine),var(--bar) 60%,var(--sun));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card:hover{box-shadow:0 14px 34px rgba(11,46,42,.16)}.panel{box-shadow:0 2px 10px rgba(11,46,42,.05)}
+.dlbox{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:16px;padding:16px 18px;border-radius:14px;background:linear-gradient(120deg,var(--pine),var(--bar));color:#fff}
+.dlbox p{margin:0;flex:1 1 240px}.dlbox small{display:block;opacity:.8}
+footer.end{margin-top:24px;padding:28px 0 12px;text-align:left}
+.author{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 20px;border-radius:16px;background:linear-gradient(120deg,#0B2E2A,#14524A);color:#EAF6F5}
+.av{width:56px;height:56px;border-radius:50%;background:var(--sun);color:#0B2E2A;display:grid;place-items:center;font:800 1.2rem var(--f)}
+.author div{flex:1 1 220px}.author b{display:block;font-size:1.2rem;color:#fff}.author small{color:#BFE6E1}
+.author a{color:#0B2E2A;background:#F2B84B;text-decoration:none;font-weight:700;padding:8px 16px;border-radius:999px;font-size:.9rem}
+footer.end p{text-align:center;margin:14px 0 0}
+@media print{.top,.bar,.acts,.dlbox,.seg{display:none!important}.module,#choose{display:block!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><b>🏔️ Smart Life Planner</b><span class="sp"></span><a class="hide" href="https://github.com/MaidaAsif/python-smart-life-planner">GitHub</a><button class="btn dl" id="dl" type="button">⬇ Download PDF</button></header>
+<svg class="banner" viewBox="0 0 1200 320" role="img" aria-label="Smart Life Planner banner: mountains, sun and a dotted trail">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B2E2A"/><stop offset=".65" stop-color="#14524A"/><stop offset="1" stop-color="#1F7A6B"/></linearGradient>
+<linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF6F5"/><stop offset="1" stop-color="#9FD3CF"/></linearGradient></defs>
+<rect width="1200" height="320" fill="url(#sky)"/><circle class="glow" cx="980" cy="92" r="64" fill="#F2B84B" opacity=".15"/><circle class="sun" cx="980" cy="92" r="46" fill="#F2B84B"/>
+<g class="cl" opacity=".18" fill="#EAF6F5"><ellipse cx="0" cy="60" rx="70" ry="14"/><ellipse cx="40" cy="50" rx="44" ry="14"/></g><g class="cl2" opacity=".12" fill="#EAF6F5"><ellipse cx="0" cy="120" rx="90" ry="16"/><ellipse cx="50" cy="108" rx="52" ry="15"/></g><path d="M0 250 L120 190 L210 225 L340 140 L450 215 L560 165 L680 230 L800 150 L930 225 L1050 175 L1200 235 L1200 320 L0 320Z" fill="#1A6A5E" opacity=".7"/>
+<path d="M640 320 L860 120 L1010 320Z" fill="#0E3B36"/><path d="M860 120 L812 164 L836 158 L860 184 L884 158 L910 166Z" fill="url(#snow)"/>
+<path d="M0 290 L150 240 L270 275 L420 220 L560 285 L700 250 L860 300 L1010 258 L1200 295 L1200 320 L0 320Z" fill="#0A2723"/>
+<path d="M60 306 C220 270 330 300 470 268 S700 292 860 262" fill="none" stroke="#F2B84B" stroke-width="3" class="trl" stroke-dasharray="2 9" stroke-linecap="round"/>
+<text class="ttl" x="64" y="132" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="62" font-weight="800" fill="#F4FBFA" letter-spacing="-1">Smart Life Planner</text>
+<text class="sbt" x="66" y="176" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="24" fill="#BFE6E1">Plan the trip. Balance the month. Know the cost before you go.</text>
+<g class="pl" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="16" font-weight="600"><rect x="66" y="198" width="190" height="34" rx="17" fill="#F2B84B"/><text x="161" y="220" text-anchor="middle" fill="#0B2E2A">Pakistan Trip Planner</text>
+<rect x="270" y="198" width="210" height="34" rx="17" fill="none" stroke="#9FD3CF" stroke-width="1.5"/><text x="375" y="220" text-anchor="middle" fill="#EAF6F5">Monthly Budget Manager</text>
+<rect x="494" y="198" width="88" height="34" rx="17" fill="none" stroke="#9FD3CF" stroke-width="1.5"/><text x="538" y="220" text-anchor="middle" fill="#EAF6F5">PKR</text></g>
+</svg>
+
+<main>
+<section class="choose" id="choose">
+<h1>What do you want to plan?</h1>
+<p class="lead">Pick a tool to open its preview. You can switch at any time.</p>
+<div class="facts"><div><b>9</b><span>Pakistan destinations</span></div><div><b>10%</b><span>emergency allowance</span></div><div><b>5</b><span>optimizer strategies</span></div><div><b>PDF</b><span>reports with footers</span></div></div>
+<div class="cards">
+<a class="card" href="#trip">
+<svg viewBox="0 0 72 56" aria-hidden="true"><path d="M0 56 L26 12 L40 34 L50 22 L72 56Z" fill="var(--pine)"/><path d="M26 12 L19 24 L26 21 L33 25Z" fill="var(--bg)"/><circle cx="58" cy="10" r="6" fill="var(--sun)"/></svg>
+<h2>Pakistan Trip Planner</h2><p>Price a route in PKR, check it against your budget, and see verified ways to make it fit.</p>
+<ul><li>Itemized cost with emergency allowance</li><li>Live feasibility and alternatives</li><li>Module map of the code</li></ul><span class="go">Open trip planner</span></a>
+<a class="card" href="#budget">
+<svg viewBox="0 0 72 56" aria-hidden="true"><rect x="4" y="30" width="12" height="26" rx="2" fill="var(--bar)"/><rect x="22" y="16" width="12" height="40" rx="2" fill="var(--pine)"/><rect x="40" y="4" width="12" height="52" rx="2" fill="var(--sun)"/><rect x="58" y="22" width="12" height="34" rx="2" fill="var(--bar)"/></svg>
+<h2>Monthly Budget Manager</h2><p>Set categories, record spending, and watch overspending and savings update as you go.</p>
+<ul><li>Home &amp; Kitchen or Personal Finance</li><li>Add categories and expenses</li><li>Confirm to unlock the PDF</li></ul><span class="go">Open budget manager</span></a>
+</div></section>
+<nav class="bar" id="bar" aria-label="Tools" hidden><a href="#">All tools</a><a href="#trip">Trip planner</a><a href="#budget">Budget manager</a></nav>
+<div class="module" id="m-trip" hidden>
+<div class="trail">
+
+<section class="stop" id="estimate">
+<h2>Price the route</h2>
+<p class="lead">Hunza at standard rates, using the same arithmetic as <code>TripCostCalculator</code>. Drag the sliders and watch the summit flag (your budget) against the trip total.</p>
+<div class="panel calc">
+<div>
+<label for="budget">Budget (PKR)</label><input id="budget" type="number" min="0" step="5000" value="150000">
+<label for="trav">Travellers <output id="trav-o"></output></label><input id="trav" type="range" min="1" max="50" value="4">
+<label for="days">Days <output id="days-o"></output></label><input id="days" type="range" min="1" max="30" value="5">
+<label for="nights">Nights <output id="nights-o"></output></label><input id="nights" type="range" min="0" max="5" value="4">
+<p class="note">Rates come from the README sample: 14,500 transport per person, 12,500 per room per night (2 per room), 2,800 food per person per day, 4,500 activities per person, 2,000 misc per day. Estimates only.</p>
+</div>
+<div aria-live="polite">
+<div class="gauge"><svg id="gauge" viewBox="0 0 400 74" preserveAspectRatio="none" role="img" aria-label="Total cost compared with budget"></svg></div>
+<div id="rows"></div>
+<div class="verdict" id="verdict"></div>
+</div></div>
+</section>
+
+<section class="stop" id="optimize">
+<h2>Find another way up</h2>
+<p class="lead">When a trip is over budget, the optimizer recalculates every option and keeps only the ones that fit. These cards are recomputed live with the same formulas.</p>
+<div class="alts" id="alts" aria-live="polite"></div>
+</section>
+
+<section class="stop" id="modules">
+<h2>Walk through the code</h2>
+<p class="lead">Pick a module to see what it owns and what it depends on.</p>
+<div class="explore">
+<div id="pkgs"></div>
+<div class="panel" id="detail" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="stop" id="output">
+<h2>Hand it over</h2>
+<p class="lead">Confirm the plan and export a PDF. Only confirmed plans can be exported.</p>
+<pre>--- Trip Cost Summary ---
+Destination     : Hunza (from Islamabad)
+Travellers      : 4 | Duration: 5D / 4N
+TOTAL EST. COST : PKR 266,200.00 (PKR 66,550.00/person)
+Available Budget: PKR 150,000.00
+Feasibility     : Over Budget
+
+Top Ranked Feasible Alternatives (All Verified Within Budget):
+  1. [Change Destination] Murree, Bus &amp; Standard Hotel | PKR 138,820.00 | Score 80.98
+  2. [Reduce Travellers]  2 travellers for Hunza        | PKR 138,600.00 | Score 73.04
+  3. [Reduce Duration]    2 days, 1 night in Hunza      | PKR 140,140.00 | Score 72.63</pre>
+<div class="pdfs">
+<div class="panel"><h4>trip_plan_*.pdf</h4><ul><li>Overview and PKR breakdown</li><li>Cost disclaimer</li><li>Day-wise itinerary</li><li>Developer footer, Page X of Y</li></ul></div>
+<div class="panel"><h4>monthly_budget_*.pdf</h4><ul><li>Financial overview</li><li>Planned vs. actual by category</li><li>Overspending and unallocated alerts</li><li>Expense ledger and footer</li></ul></div>
+</div>
+<div class="dlbox"><p><b>Download this plan as a PDF</b><small>Built in your browser from the sliders above. Nothing is uploaded.</small></p><button class="btn dl" id="dl-trip" type="button">⬇ Download trip PDF</button></div>
+</section>
+</div></div>
+<div class="module" id="m-budget" hidden>
+<div class="trail">
+<section class="stop">
+<h2>Set up the month</h2>
+<p class="lead">Choose a budget type, set the available amount, and plan each category. Changing type loads that type's default categories.</p>
+<div class="panel">
+<div class="seg" role="group" aria-label="Budget type"><button type="button" data-t="home" aria-pressed="true">Home &amp; Kitchen</button><button type="button" data-t="personal" aria-pressed="false">Personal Finance</button></div>
+<div class="two"><div><label for="bm">Budget month</label><input id="bm" type="month" value="2026-11"></div><div><label for="ba">Available amount (PKR)</label><input id="ba" type="number" min="0" step="1000"></div></div>
+<div class="tbl"><table><thead><tr><th>Category</th><th>Planned (PKR)</th><th>Actual</th><th>Status</th><th><span class="sr" hidden>Remove</span></th></tr></thead><tbody id="cats"></tbody></table></div>
+<div class="add"><input id="cn" placeholder="New custom category" maxlength="40" aria-label="New category name"><button class="btn alt" id="cadd" type="button">Add category</button></div>
+<div class="msg" id="cmsg" role="status"></div>
+</div></section>
+
+<section class="stop">
+<h2>Record spending</h2>
+<p class="lead">Each expense gets a unique ID. Amounts must be positive numbers; empty descriptions are rejected.</p>
+<div class="panel">
+<div class="add"><select id="ecat" aria-label="Category"></select><input id="eamt" type="number" min="0" step="100" placeholder="Amount (PKR)" aria-label="Amount"><input id="edes" placeholder="Description" maxlength="60" aria-label="Description"><button class="btn" id="eadd" type="button">Add expense</button></div>
+<div class="msg" id="emsg" role="status"></div>
+<ul class="led" id="led"></ul>
+</div></section>
+
+<section class="stop">
+<h2>Read the month</h2>
+<p class="lead">Totals, remaining balance and savings are recalculated on every change. Net savings here is available amount minus actual spending.</p>
+<div class="stats" id="stats" aria-live="polite"></div>
+<ul class="alerts ok" id="alerts" aria-live="polite"></ul>
+<div class="acts"><button class="btn" id="conf" type="button" aria-pressed="false">Confirm this budget</button><span class="note" style="margin:0">Any change after confirming cancels the confirmation.</span></div>
+</section>
+
+<section class="stop">
+<h2>Hand it over</h2>
+<p class="lead">The monthly report is built only from a confirmed budget.</p>
+<div class="panel"><h4 style="margin:0 0 6px;font:600 .9rem var(--m)">monthly_budget_*.pdf</h4>
+<ul style="margin:0 0 12px;padding-left:18px;color:var(--mu)"><li>Budget month, report date, unique report ID</li><li>Planned, actual and difference by category</li><li>Remaining balance, savings and savings percentage</li><li>Overspending categories and unallocated amount</li><li>Developer footer and Page X of Y on every page</li></ul>
+<div class="acts"><button class="btn dl" id="gen" type="button" disabled>⬇ Download PDF</button><span class="note" id="lock" style="margin:0" aria-live="polite"></span></div></div>
+</section>
+</div></div>
+<footer class="end"><div class="author"><span class="av" aria-hidden="true">MA</span><div><b>Maida Asif</b><small>Designed and built by Maida Asif · Python 3.10+ · ReportLab · pytest</small></div><a href="https://github.com/MaidaAsif">@MaidaAsif</a><a href="https://github.com/MaidaAsif/python-smart-life-planner">Repository</a></div><p class="note">Smart Life Planner · estimates are for planning only, not guaranteed prices.</p></footer>
+</main>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},R={tr:14500,room:12500,cap:2,food:2800,act:4500,misc:2000};
+var fmt=function(n){return "PKR "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})};
+function cost(t,d,n){var rooms=Math.ceil(t/R.cap),it=[["Transportation",R.tr*t],["Accommodation",R.room*rooms*n],["Food",R.food*t*d],["Activities & misc",R.act*t+R.misc*d]];
+var sub=it.reduce(function(s,x){return s+x[1]},0);return{it:it,sub:sub,em:sub*.1,tot:sub*1.1,rooms:rooms}}
+function run(){
+var t=+$("trav").value,d=+$("days").value,nr=$("nights");nr.max=d;if(+nr.value>d)nr.value=d;
+var n=+nr.value,b=Math.max(0,+$("budget").value||0);
+$("trav-o").textContent=t;$("days-o").textContent=d;$("nights-o").textContent=n;
+var c=cost(t,d,n),items=c.it.concat([["Emergency (10%)",c.em]]),mx=Math.max.apply(null,items.map(function(x){return x[1]}))||1;
+$("rows").innerHTML=items.map(function(x){return '<div class="row"><span>'+x[0]+'</span><span class="tr"><i style="width:'+x[1]/mx*100+'%"></i></span><b>'+Math.round(x[1]).toLocaleString("en-US")+'</b></div>'}).join("");
+var span=Math.max(c.tot,b)*1.12||1,tx=c.tot/span*400,bx=b/span*400,over=c.tot>b;
+$("gauge").innerHTML='<line x1="0" y1="52" x2="400" y2="52" stroke="var(--ln)" stroke-width="10" stroke-linecap="round"/><line x1="0" y1="52" x2="'+tx+'" y2="52" stroke="'+(over?"var(--bad)":"var(--bar)")+'" stroke-width="10" stroke-linecap="round"/><line x1="'+bx+'" y1="14" x2="'+bx+'" y2="58" stroke="var(--sun)" stroke-width="2.5"/><path d="M'+bx+' 14 l22 8 l-22 8z" fill="var(--sun)"/>';
+var v=$("verdict"),df=b-c.tot;
+if(Math.abs(df)<.005){v.className="verdict ok";v.innerHTML="Exactly Within Budget<small>Total "+fmt(c.tot)+". No margin left.</small>"}
+else if(df>0){v.className="verdict ok";v.innerHTML="Within Budget · "+fmt(c.tot)+"<small>"+fmt(df)+" remaining · "+fmt(c.tot/t)+" per person · "+c.rooms+" room(s)</small>"}
+else{var top=c.it.slice().sort(function(a,z){return z[1]-a[1]})[0][0];v.className="verdict bad";v.innerHTML="Over Budget · "+fmt(c.tot)+"<small>Short by "+fmt(-df)+". "+(c.sub<=b?"The emergency allowance tipped an affordable subtotal over budget.":"Main cost driver: "+top+".")+"</small>"}
+var a=[];
+if(over){
+ a.push('<div class="alt"><h4>Increase budget</h4><p>Raise it by <b>'+fmt(-df)+'</b> to reach <b>'+fmt(c.tot)+'</b>.</p></div>');
+ var bt=0;for(var k=t-1;k>=1;k--){if(cost(k,d,n).tot<=b){bt=k;break}}
+ a.push(bt?'<div class="alt"><h4>Reduce travellers</h4><p>Up to <b>'+bt+'</b> can go, total <b>'+fmt(cost(bt,d,n).tot)+'</b>.</p></div>':'<div class="alt none"><h4>Reduce travellers</h4><p>Even one traveller exceeds the budget.</p></div>');
+ var bd=0,bn=0;for(var q=d-1;q>=1;q--){var qn=Math.min(n,q-1);if(cost(t,q,qn).tot<=b){bd=q;bn=qn;break}}
+ a.push(bd?'<div class="alt"><h4>Reduce duration</h4><p><b>'+bd+'</b> day(s), <b>'+bn+'</b> night(s), total <b>'+fmt(cost(t,bd,bn).tot)+'</b>.</p></div>':'<div class="alt none"><h4>Reduce duration</h4><p>No shorter trip fits the budget.</p></div>');
+}else a.push('<div class="alt none"><h4>Nothing to fix</h4><p>This plan is already affordable, so no alternatives are needed.</p></div>');
+$("alts").innerHTML=a.join("")}
+["budget","trav","days","nights"].forEach(function(i){$(i).addEventListener("input",run)});run();
+window.tripData=function(){var t=+$("trav").value,d=+$("days").value,n=+$("nights").value,b=Math.max(0,+$("budget").value||0),c=cost(t,d,n),df=b-c.tot,L=[["h","Trip overview"],["r","Destination","Hunza (from Islamabad)"],["r","Travellers",String(t)],["r","Duration",d+" days / "+n+" nights"],["r","Preferences","Standard | Bus | Standard Hotel"],["h","Cost breakdown (PKR)"]];c.it.forEach(function(x){L.push(["r",x[0],fmt(x[1])])});L.push(["r","Emergency allowance (10%)",fmt(c.em)],["r","TOTAL ESTIMATED COST",fmt(c.tot)],["r","Cost per person",fmt(c.tot/t)],["r","Rooms required",String(c.rooms)],["h","Feasibility"],["r","Available budget",fmt(b)],["r",df>=0?"Remaining":"Shortage",fmt(Math.abs(df))],["r","Status",Math.abs(df)<.005?"Exactly Within Budget":df>0?"Within Budget":"Over Budget"],["h","Day-wise itinerary"]);for(var i=1;i<=d;i++)L.push(["r","Day "+i,i===1?"Depart, arrive and check in":i===d?"Check out and return":"Sightseeing and local activities"]);L.push(["p","All prices are illustrative planning estimates, not live quotations."]);return{title:"Pakistan Trip Plan",sub:"Smart Life Planner  |  Hunza",lines:L,file:"trip_plan_hunza.pdf"}};
+/* module explorer */
+var M=[["models/","__init__.py","BaseRecord base class (record_id, created_at, to_dict/from_dict) and model exports.","none"],["models/","destination.py","Destination: rates, room capacity, options and attractions.","BaseRecord"],["models/","trip.py","TripCostBreakdown namedtuple and the TripPlan model with cloning and confirmation state.","BaseRecord"],["models/","budget.py","Budget model with default category templates and a duplicate-safe expense list.","BaseRecord"],["models/","expense.py","Expense with validated ID, category, amount, description and date.","BaseRecord"],
+["services/","trip_calculator.py","TripCostCalculator: itemized PKR costs, tier multipliers, 10% emergency allowance.","Destination, TripPlan"],["services/","feasibility_checker.py","TripFeasibilityChecker: Within, Exactly Within or Over Budget, with exact margins.","TripCostCalculator"],["services/","trip_optimizer.py","TripOptimizer: builds alternatives, verifies each, ranks them out of 100.","calculator, checker"],["services/","trip_planner.py","TripPlanner: itinerary plus the draft, confirm and cancel workflow.","calculator, checker, optimizer, DataManager"],["services/","budget_manager.py","MonthlyBudgetManager: CRUD, Counter totals, defaultdict grouping, savings.","Budget, Expense, DataManager"],["services/","report_generator.py","ReportGenerator: validates confirmed records and tracks report metadata.","DataManager"],
+["utils/","validators.py","ValidationError and every input and boundary validator.","none"],["utils/","calculations.py","Pure helpers: format_pkr, room ceiling, percentages.","none"],["utils/","data_manager.py","DataManager: all JSON persistence, recovery and developer config checks.","none"],
+["pdf/","pdf_generator.py","PDFReportGenerator: multi-page ReportLab PDFs with numbered footers.","ReportGenerator, DataManager"],["root","main.py","SmartLifePlanner: menus, prompts and routing. The only place that prints or reads input.","all services, PDF, utils"]];
+var g={},order=[];M.forEach(function(m,i){if(!g[m[0]]){g[m[0]]=[];order.push(m[0])}g[m[0]].push(i)});
+$("pkgs").innerHTML=order.map(function(p){return '<div class="pk"><h4>'+p+'</h4><div class="chips">'+g[p].map(function(i){return '<button type="button" data-i="'+i+'" aria-pressed="false">'+M[i][1]+'</button>'}).join("")+'</div></div>'}).join("");
+function show(i){var m=M[i];$("detail").innerHTML='<h3>'+(m[0]==="root"?"":m[0])+m[1]+'</h3><p>'+m[2]+'</p><p class="uses">Depends on: '+m[3]+'</p>';
+ document.querySelectorAll("#pkgs button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.i==i)})}
+$("pkgs").addEventListener("click",function(e){var b=e.target.closest("button");if(b)show(+b.dataset.i)});show(5);
+})();
+</script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},fm=function(n){return "PKR "+Math.round(n).toLocaleString("en-US")};
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function mk(a,c,e){var s={avail:a,cats:c.map(function(x){return{n:x[0],p:x[1]}}),exp:[],seq:0};e.forEach(function(x){s.exp.push({id:"EXP-"+String(++s.seq).padStart(3,"0"),c:x[0],a:x[1],d:x[2]})});return s}
+var S={home:mk(120000,[["Grocery",30000],["Electricity",12000],["Gas",4000],["Water",2000],["Internet",3500],["Rent",35000],["Kitchen supplies",3000],["Medical expenses",5000],["Transportation",8000],["Emergency savings",10000],["Other",3000]],[["Grocery",18500,"Month-start stock up"],["Grocery",14200,"Fruit, vegetables, dairy"],["Electricity",13400,"October bill"],["Rent",35000,"Monthly rent"],["Internet",3500,"Fibre plan"]]),
+personal:mk(80000,[["Cosmetics & personal care",4000],["Fitness & gym",5000],["Health & medical",6000],["Shopping",8000],["Clothing",7000],["Food & restaurants",12000],["Transportation",6000],["Education",10000],["Entertainment",5000],["Investments & savings",12000],["Other",2000]],[["Food & restaurants",6500,"Dinners out"],["Shopping",9200,"Headphones"],["Fitness & gym",5000,"Gym membership"]])};
+var cur="home",ok=false;
+function st(){return S[cur]}
+function totals(s){var o={};s.exp.forEach(function(e){o[e.c]=(o[e.c]||0)+e.a});return o}
+function msg(id,t,bad){var m=$(id);m.textContent=t||"";m.className="msg"+(bad?" bad":"")}
+function build(){var s=st();$("ba").value=s.avail;
+$("cats").innerHTML=s.cats.map(function(c,i){return '<tr data-i="'+i+'"><th scope="row">'+esc(c.n)+'</th><td><input type="number" min="0" step="500" value="'+c.p+'" aria-label="Planned for '+esc(c.n)+'"></td><td class="ac"></td><td class="stc"></td><td><button type="button" class="x" data-del="'+i+'" aria-label="Remove '+esc(c.n)+'">×</button></td></tr>'}).join("");
+$("ecat").innerHTML=s.cats.map(function(c){return "<option>"+esc(c.n)+"</option>"}).join("");ledger();refresh()}
+function ledger(){var s=st();$("led").innerHTML=s.exp.length?s.exp.slice().reverse().map(function(e){return '<li><span class="id">'+e.id+'</span><span>'+esc(e.d)+'<small>'+esc(e.c)+'</small></span><b>'+fm(e.a)+'</b><button type="button" class="x" data-id="'+e.id+'" aria-label="Delete '+e.id+'">×</button></li>'}).join(""):'<li class="empty">No expenses yet. Add one above and the summary updates.</li>'}
+function refresh(){var s=st(),a=totals(s),pl=0,ac=0;
+document.querySelectorAll("#cats tr").forEach(function(tr){var c=s.cats[+tr.dataset.i],v=a[c.n]||0,d=c.p-v;pl+=c.p;ac+=v;
+tr.querySelector(".ac").textContent=fm(v);
+tr.querySelector(".stc").innerHTML='<span class="tr"><i style="width:'+Math.min(100,v/Math.max(c.p,v,1)*100)+'%;background:'+(d<0?"var(--bad)":"var(--bar)")+'"></i></span><small class="'+(d<0?"neg":"")+'">'+(d<0?fm(-d)+" over":fm(d)+" left")+'</small>'});
+var rem=s.avail-ac,pct=s.avail>0?rem/s.avail*100:0,un=s.avail-pl;
+$("stats").innerHTML=[["Planned",fm(pl)],["Actual spent",fm(ac)],["Remaining",fm(rem)],["Net savings",pct.toFixed(1)+"%"],["Unallocated",un<0?"−"+fm(-un):fm(un)]].map(function(x){return '<div><span>'+x[0]+'</span><b>'+x[1]+'</b></div>'}).join("");
+var al=[];if(pl>s.avail)al.push("Planned total is "+fm(pl-s.avail)+" above the available amount.");
+if(ac>s.avail)al.push("Overall spending is "+fm(ac-s.avail)+" above the available amount.");
+s.cats.forEach(function(c){var v=a[c.n]||0;if(v>c.p)al.push(c.n+" is "+fm(v-c.p)+" over plan ("+fm(v)+" spent of "+fm(c.p)+").")});
+$("alerts").className="alerts "+(al.length?"bad":"ok");
+$("alerts").innerHTML=al.length?al.map(function(t){return "<li>"+esc(t)+"</li>"}).join(""):"<li>No overspending. Every category is within plan.</li>";
+$("conf").textContent=ok?"Confirmed. PDF unlocked":"Confirm this budget";$("conf").setAttribute("aria-pressed",ok);
+$("gen").disabled=!ok;$("lock").textContent=ok?"Budget confirmed for "+$("bm").value+".":"Locked. Only a confirmed budget can be exported to PDF."}
+function touch(){ok=false;refresh()}
+$("cats").addEventListener("input",function(e){var tr=e.target.closest("tr");if(!tr)return;var v=+e.target.value;st().cats[+tr.dataset.i].p=isFinite(v)&&v>=0?v:0;touch()});
+$("cats").addEventListener("click",function(e){var b=e.target.closest("[data-del]");if(!b)return;var s=st(),c=s.cats[+b.dataset.del];
+if(totals(s)[c.n]){msg("cmsg","Delete the expenses in "+c.n+" before removing it.",1);return}
+s.cats.splice(+b.dataset.del,1);ok=false;build();msg("cmsg","Removed "+c.n+".")});
+$("cadd").addEventListener("click",function(){var n=$("cn").value.trim(),s=st();
+if(!n){msg("cmsg","Enter a category name.",1);return}
+if(s.cats.some(function(c){return c.n.toLowerCase()===n.toLowerCase()})){msg("cmsg",n+" already exists.",1);return}
+s.cats.push({n:n,p:0});$("cn").value="";ok=false;build();msg("cmsg","Added "+n+". Set its planned amount.")});
+$("eadd").addEventListener("click",function(){var s=st(),a=+$("eamt").value,d=$("edes").value.trim(),c=$("ecat").value;
+if(!c){msg("emsg","Add a category first.",1);return}
+if(!isFinite(a)||a<=0||$("eamt").value===""){msg("emsg","Enter a positive amount in PKR.",1);return}
+if(!d){msg("emsg","Add a short description.",1);return}
+var id="EXP-"+String(++s.seq).padStart(3,"0");s.exp.push({id:id,c:c,a:a,d:d});$("eamt").value="";$("edes").value="";ledger();touch();msg("emsg","Recorded "+id+".")});
+$("led").addEventListener("click",function(e){var b=e.target.closest("[data-id]");if(!b)return;var s=st();s.exp=s.exp.filter(function(x){return x.id!==b.dataset.id});ledger();touch();msg("emsg","Deleted "+b.dataset.id+".")});
+$("ba").addEventListener("input",function(){var v=+$("ba").value;st().avail=isFinite(v)&&v>0?v:0;touch()});
+$("bm").addEventListener("input",touch);
+document.querySelector(".seg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;cur=b.dataset.t;ok=false;
+document.querySelectorAll(".seg button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});msg("cmsg");msg("emsg");build()});
+$("conf").addEventListener("click",function(){ok=!ok;refresh()});
+$("gen").addEventListener("click",function(){window.dlPdf(window.budgetData());$("lock").textContent="PDF downloaded."});window.budgetData=function(){var s=st(),a=totals(s),pl=0,ac=0,L=[["h","Overview"],["r","Budget type",cur==="home"?"Home & Kitchen":"Personal Finance"],["r","Budget month",$("bm").value],["r","Available amount",fm(s.avail)],["r","Status",ok?"Confirmed":"Draft (not confirmed)"],["h","Planned vs actual"]],ov=[];s.cats.forEach(function(c){var v=a[c.n]||0;pl+=c.p;ac+=v;if(v>c.p)ov.push(c.n+" (over by "+fm(v-c.p)+")");L.push(["r",c.n,fm(c.p)+"  /  "+fm(v)])});L.push(["h","Totals"],["r","Total planned",fm(pl)],["r","Total actual",fm(ac)],["r","Remaining balance",fm(s.avail-ac)],["r","Net savings",(s.avail>0?(s.avail-ac)/s.avail*100:0).toFixed(1)+"%"],["r","Unallocated",fm(s.avail-pl)],["h","Overspending"],["p",ov.length?ov.join("; "):"No category is over plan."],["h","Expense ledger"]);s.exp.forEach(function(e){L.push(["r",e.id+"  "+e.c,fm(e.a)+"  "+e.d])});return{title:"Monthly Financial Report",sub:"Smart Life Planner  |  "+$("bm").value,lines:L,file:"monthly_budget_"+$("bm").value+".pdf"}};
+build();
+/* router: #trip, #budget, or the chooser */
+function route(){var h=location.hash.slice(1),t=(h==="trip"||h==="budget")?h:"";
+$("choose").hidden=!!t;$("bar").hidden=!t;$("m-trip").hidden=t!=="trip";$("m-budget").hidden=t!=="budget";
+document.querySelectorAll("#bar a").forEach(function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+t?"page":"false")});window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);route();
+})();
+</script>
+<script>
+(function(){
+var AU="Maida Asif  |  github.com/MaidaAsif";
+function esc(x){return String(x).replace(/[^\x20-\x7E]/g,"?").replace(/[()\\]/g,"\\$&")}
+function tx(f,sz,r,g,b,x,y,t){return "BT /"+f+" "+sz+" Tf "+r+" "+g+" "+b+" rg "+x+" "+y+" Td ("+esc(t)+") Tj ET\n"}
+window.dlPdf=function(d){var pages=[],cur="",y=740;
+
+var C=[];function start(){C.push("");y=738}start();
+d.lines.forEach(function(l){var need=l[0]==="h"?44:20;if(y<need+70)start();var i=C.length-1;
+if(l[0]==="h"){y-=10;C[i]+="0.949 0.722 0.294 rg 40 "+(y-4)+" 4 16 re f\n"+tx("F2",13,0.078,0.322,0.29,52,y,l[1]);y-=22}
+else if(l[0]==="p"){C[i]+=tx("F1",10,0.29,0.42,0.4,40,y,l[1]);y-=18}
+else{C[i]+=tx("F1",11,0.04,0.18,0.16,40,y,l[1])+tx("F1",11,0.04,0.18,0.16,300,y,l[2]);y-=18}});
+var n=C.length,o=[],p="%PDF-1.4\n";function add(k,b){o[k]=p.length;p+=k+" 0 obj\n"+b+"\nendobj\n"}
+var kids=[];for(var i=0;i<n;i++)kids.push((5+2*i)+" 0 R");
+add(1,"<< /Type /Catalog /Pages 2 0 R >>");add(2,"<< /Type /Pages /Kids ["+kids.join(" ")+"] /Count "+n+" >>");
+add(3,"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");add(4,"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>");
+var date=new Date().toISOString().slice(0,10),id="RPT-"+date.replace(/-/g,"")+"-"+Math.random().toString(16).slice(2,8).toUpperCase();
+for(i=0;i<n;i++){var s="0.078 0.322 0.29 rg 0 782 595 60 re f\n0.949 0.722 0.294 rg 0 778 595 4 re f\n"+tx("F2",20,1,1,1,40,812,d.title)+tx("F1",10,0.8,0.92,0.9,40,794,d.sub+"  |  "+date+"  |  "+id)+C[i]+"0.78 0.87 0.86 RG 40 52 m 555 52 l S\n"+tx("F1",9,0.29,0.42,0.4,40,36,AU)+tx("F1",9,0.29,0.42,0.4,490,36,"Page "+(i+1)+" of "+n);
+add(5+2*i,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents "+(6+2*i)+" 0 R >>");
+add(6+2*i,"<< /Length "+s.length+" >>\nstream\n"+s+"endstream")}
+var N=5+2*n,xr=p.length;p+="xref\n0 "+N+"\n0000000000 65535 f \n";
+for(i=1;i<N;i++)p+=("0000000000"+o[i]).slice(-10)+" 00000 n \n";
+p+="trailer\n<< /Size "+N+" /Root 1 0 R >>\nstartxref\n"+xr+"\n%%EOF";
+var u=URL.createObjectURL(new Blob([p],{type:"application/pdf"})),a=document.createElement("a");a.href=u;a.download=d.file;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1500)};
+var dl=document.getElementById("dl");
+function lab(){dl.textContent=location.hash==="#budget"?"⬇ Download budget PDF":"⬇ Download trip PDF"}
+dl.addEventListener("click",function(){window.dlPdf(location.hash==="#budget"?window.budgetData():window.tripData())});
+document.getElementById("dl-trip").addEventListener("click",function(){window.dlPdf(window.tripData())});
+window.addEventListener("hashchange",lab);lab();
+})();
+</script>
+</body>
+</html>

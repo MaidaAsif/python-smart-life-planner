@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="190" viewBox="0 0 1200 190" role="img" aria-label="Animated pipeline: input, validate, calculate, check feasibility, optimize, confirm, export PDF">
+<style>
+text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle}
+.bg{fill:#F1F7F6}
+.n{fill:#fff;stroke:#14524A;stroke-width:2;animation:lit 8.4s ease-in-out infinite}
+.t{font-size:15px;font-weight:700;fill:#0B2E2A}
+.d{font-size:11.5px;fill:#4A6B66}
+.k{font-size:12px;font-weight:800;fill:#C98A12}
+.c{stroke:#C98A12;stroke-width:3;stroke-dasharray:2 8;stroke-linecap:round;fill:none;animation:march 1.2s linear infinite}
+@keyframes march{to{stroke-dashoffset:-20}}
+@keyframes lit{0%,12%{fill:#F2B84B}18%,100%{fill:#fff}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect class="bg" width="1200" height="190" rx="16"/>
+<g>
+<path class="c" d="M168 95 H196"/><path class="c" d="M352 95 H380"/><path class="c" d="M536 95 H564"/><path class="c" d="M720 95 H748"/><path class="c" d="M904 95 H932"/><path class="c" d="M1060 95 H1068"/>
+</g>
+<g>
+<rect class="n" x="24"  y="52" width="144" height="86" rx="14" style="animation-delay:0s"/>
+<text class="k" x="96"  y="76">1</text><text class="t" x="96"  y="98">Input</text><text class="d" x="96"  y="118">trip details</text>
+<rect class="n" x="208" y="52" width="144" height="86" rx="14" style="animation-delay:1.2s"/>
+<text class="k" x="280" y="76">2</text><text class="t" x="280" y="98">Validate</text><text class="d" x="280" y="118">ranges and types</text>
+<rect class="n" x="392" y="52" width="144" height="86" rx="14" style="animation-delay:2.4s"/>
+<text class="k" x="464" y="76">3</text><text class="t" x="464" y="98">Calculate</text><text class="d" x="464" y="118">PKR + 10% reserve</text>
+<rect class="n" x="576" y="52" width="144" height="86" rx="14" style="animation-delay:3.6s"/>
+<text class="k" x="648" y="76">4</text><text class="t" x="648" y="98">Feasibility</text><text class="d" x="648" y="118">exact margins</text>
+<rect class="n" x="760" y="52" width="144" height="86" rx="14" style="animation-delay:4.8s"/>
+<text class="k" x="832" y="76">5</text><text class="t" x="832" y="98">Optimize</text><text class="d" x="832" y="118">verified options</text>
+<rect class="n" x="944" y="52" width="116" height="86" rx="14" style="animation-delay:6s"/>
+<text class="k" x="1002" y="76">6</text><text class="t" x="1002" y="98">Confirm</text><text class="d" x="1002" y="118">draft to saved</text>
+<rect class="n" x="1076" y="52" width="100" height="86" rx="14" style="animation-delay:7.2s"/>
+<text class="k" x="1126" y="76">7</text><text class="t" x="1126" y="98">PDF</text><text class="d" x="1126" y="118">ReportLab</text>
+</g>
+<text class="d" x="600" y="170" style="font-size:13px">Every suggestion is recalculated and checked against your budget before it is shown.</text>
+</svg>

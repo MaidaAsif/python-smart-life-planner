@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Smart Life Planner banner: mountains, sun and a dotted trail">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B2E2A"/><stop offset=".65" stop-color="#14524A"/><stop offset="1" stop-color="#1F7A6B"/></linearGradient>
+<linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF6F5"/><stop offset="1" stop-color="#9FD3CF"/></linearGradient></defs>
+<rect width="1200" height="320" fill="url(#sky)"/><circle cx="980" cy="92" r="64" fill="#F2B84B" opacity=".15"/><circle cx="980" cy="92" r="46" fill="#F2B84B"/>
+<path d="M0 250 L120 190 L210 225 L340 140 L450 215 L560 165 L680 230 L800 150 L930 225 L1050 175 L1200 235 L1200 320 L0 320Z" fill="#1A6A5E" opacity=".7"/>
+<path d="M640 320 L860 120 L1010 320Z" fill="#0E3B36"/><path d="M860 120 L812 164 L836 158 L860 184 L884 158 L910 166Z" fill="url(#snow)"/>
+<path d="M0 290 L150 240 L270 275 L420 220 L560 285 L700 250 L860 300 L1010 258 L1200 295 L1200 320 L0 320Z" fill="#0A2723"/>
+<path d="M60 306 C220 270 330 300 470 268 S700 292 860 262" fill="none" stroke="#F2B84B" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+<text x="64" y="132" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="62" font-weight="800" fill="#F4FBFA" letter-spacing="-1">Smart Life Planner</text>
+<text x="66" y="176" font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="24" fill="#BFE6E1">Plan the trip. Balance the month. Know the cost before you go.</text>
+<g font-family="Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="16" font-weight="600"><rect x="66" y="198" width="190" height="34" rx="17" fill="#F2B84B"/><text x="161" y="220" text-anchor="middle" fill="#0B2E2A">Pakistan Trip Planner</text>
+<rect x="270" y="198" width="210" height="34" rx="17" fill="none" stroke="#9FD3CF" stroke-width="1.5"/><text x="375" y="220" text-anchor="middle" fill="#EAF6F5">Monthly Budget Manager</text>
+<rect x="494" y="198" width="88" height="34" rx="17" fill="none" stroke="#9FD3CF" stroke-width="1.5"/><text x="538" y="220" text-anchor="middle" fill="#EAF6F5">PKR</text></g>
+</svg>

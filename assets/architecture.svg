@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="460" viewBox="0 0 900 460" role="img" aria-label="Smart Life Planner architecture: main.py calls services, which use models, utils and the PDF layer">
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#14524A"/></marker>
+<style>
+text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif}
+.t{font-size:20px;font-weight:700;fill:#0B2E2A}
+.s{font-size:13px;fill:#4A6B66}
+.l{font-size:12px;font-weight:600;fill:#14524A}
+</style>
+</defs>
+<rect width="900" height="460" rx="16" fill="#F1F7F6"/>
+<text x="450" y="34" text-anchor="middle" class="t">Smart Life Planner: architecture</text>
+
+<rect x="320" y="56" width="260" height="62" rx="12" fill="#14524A"/>
+<text x="450" y="84" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">main.py</text>
+<text x="450" y="104" text-anchor="middle" fill="#CDEBE6" font-size="13">SmartLifePlanner menus and prompts</text>
+
+<rect x="40" y="170" width="520" height="116" rx="12" fill="#fff" stroke="#C9DEDB" stroke-width="2"/>
+<text x="56" y="194" class="l">services/</text>
+<g font-size="13" font-weight="600" fill="#0B2E2A" text-anchor="middle">
+<rect x="56" y="206" width="146" height="30" rx="8" fill="#E2F0EE"/><text x="129" y="226">TripPlanner</text>
+<rect x="212" y="206" width="170" height="30" rx="8" fill="#E2F0EE"/><text x="297" y="226">TripCostCalculator</text>
+<rect x="392" y="206" width="156" height="30" rx="8" fill="#E2F0EE"/><text x="470" y="226">FeasibilityChecker</text>
+<rect x="56" y="244" width="146" height="30" rx="8" fill="#E2F0EE"/><text x="129" y="264">TripOptimizer</text>
+<rect x="212" y="244" width="170" height="30" rx="8" fill="#E2F0EE"/><text x="297" y="264">MonthlyBudgetManager</text>
+<rect x="392" y="244" width="156" height="30" rx="8" fill="#E2F0EE"/><text x="470" y="264">ReportGenerator</text>
+</g>
+
+<rect x="600" y="170" width="260" height="116" rx="12" fill="#fff" stroke="#C9DEDB" stroke-width="2"/>
+<text x="616" y="194" class="l">pdf/</text>
+<rect x="616" y="206" width="228" height="30" rx="8" fill="#FBEFD3"/><text x="730" y="226" text-anchor="middle" font-size="13" font-weight="600" fill="#0B2E2A">PDFReportGenerator</text>
+<text x="730" y="262" text-anchor="middle" class="s">ReportLab, numbered footers</text>
+
+<rect x="40" y="338" width="250" height="90" rx="12" fill="#fff" stroke="#C9DEDB" stroke-width="2"/>
+<text x="56" y="362" class="l">models/</text>
+<text x="56" y="384" class="s">Destination, Trip, Budget, Expense</text>
+<text x="56" y="404" class="s">all extend BaseRecord</text>
+
+<rect x="325" y="338" width="250" height="90" rx="12" fill="#fff" stroke="#C9DEDB" stroke-width="2"/>
+<text x="341" y="362" class="l">utils/</text>
+<text x="341" y="384" class="s">validators, calculations</text>
+<text x="341" y="404" class="s">DataManager (JSON persistence)</text>
+
+<rect x="610" y="338" width="250" height="90" rx="12" fill="#fff" stroke="#C9DEDB" stroke-width="2"/>
+<text x="626" y="362" class="l">data/ and reports/</text>
+<text x="626" y="384" class="s">destinations.json, trips.json</text>
+<text x="626" y="404" class="s">budgets.json, generated PDFs</text>
+
+<g stroke="#14524A" stroke-width="2" fill="none" marker-end="url(#arr)">
+<path d="M400 118 L400 168"/>
+<path d="M500 118 C500 140 700 130 730 168"/>
+<path d="M165 286 L165 336"/>
+<path d="M450 286 L450 336"/>
+<path d="M730 286 C730 310 735 320 735 336"/>
+</g>
+<text x="412" y="146" class="l">calls</text>
+<text x="650" y="136" class="l">exports</text>
+</svg>
